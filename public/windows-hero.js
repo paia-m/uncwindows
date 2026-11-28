@@ -12,6 +12,16 @@ slider.hidden = false;
 
 const heroPhone = document.querySelector('#hero-phone a[href^="tel:"]');
 const stickyHeader = document.querySelector('.site-header');
+let navFrame = 0;
+function syncNavTint() {
+  stickyHeader.style.setProperty('--nav-scroll', `${Math.max(0, window.scrollY)}px`);
+  navFrame = 0;
+}
+window.addEventListener('scroll', () => {
+  if (!navFrame) navFrame = requestAnimationFrame(syncNavTint);
+}, { passive: true });
+syncNavTint();
+
 let phoneObserver;
 function watchHeroPhone() {
   phoneObserver?.disconnect();
